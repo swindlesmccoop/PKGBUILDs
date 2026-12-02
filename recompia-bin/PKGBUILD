@@ -1,7 +1,7 @@
 # Maintainer: swindlesmccoop@waifu.club
 pkgname=recompia-bin
 _pkgname=PokopiaRecomp
-pkgver=0.20.1
+pkgver=0.22.1
 pkgrel=1
 pkgdesc="Launcher and PC port of Pokopia, built through Proton (prebuilt binary, stable releases)"
 arch=('x86_64')
@@ -16,7 +16,7 @@ conflicts=('recompia' 'recompia-beta-bin')
 provides=('recompia')
 source=("${_pkgname}-${pkgver}-linux-x64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x64.tar.gz"
         "recompia-${pkgver}.png::https://raw.githubusercontent.com/Dittobyte/Recompia/v${pkgver}/launcher/src-tauri/icons/icon.png")
-sha256sums=('bef0d775529d807ca7d7615c62681e91f7f4f83ce2a9c6d25c43330e89f0eba2'
+sha256sums=('1ceb599c31e689df7bbf64ba31ce711ab98ed8a8c4e9a342eb45cfb21ae4be35'
             '954ec3a080face65d3812ba3668a382851c8f39b6b47d18a1849435e0d9c937b')
 
 package() {
