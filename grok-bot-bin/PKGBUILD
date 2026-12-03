@@ -46,8 +46,9 @@ package() {
 
     local _res="${pkgdir}/opt/Grok Bot/resources"
 
-    # Add a tray icon. Point package.json's "main" (same length, so the asar
-    # header stays valid) at a wrapper that runs the original entry point.
+    # Keep the app running in the tray when its window is closed. Point
+    # package.json's "main" (same length, so the asar header stays valid) at a
+    # wrapper that hides top-level windows on close, then runs the original entry.
     local _old='"main": "dist/electron-main/main.cjs"'
     local _new='"main": ".//dist/../../grok-tray.cjs"'
     [[ ${#_old} -eq ${#_new} ]]
@@ -55,50 +56,22 @@ package() {
     LC_ALL=C sed -i "s|${_old}|${_new}|" "${_res}/app.asar"
     cat > "${_res}/grok-tray.cjs" <<'EOF'
 'use strict'
-const fs = require('fs')
 const path = require('path')
-const { app, Tray, Menu, BrowserWindow } = require('electron')
+const { app } = require('electron')
 
-let tray = null
 let quitting = false
 
-function showWindow() {
-  const wins = BrowserWindow.getAllWindows()
-  const win = wins.find((w) => !w.getParentWindow()) || wins[0]
-  if (!win) return
-  if (win.isMinimized()) win.restore()
-  win.show()
-  win.focus()
-}
-
-function hideOnClose(win) {
+app.on('before-quit', () => { quitting = true })
+app.on('browser-window-created', (_event, win) => {
   if (win.getParentWindow()) return
   win.on('close', (event) => {
     if (quitting) return
     event.preventDefault()
     win.hide()
   })
-}
-
-app.on('before-quit', () => { quitting = true })
-app.on('browser-window-created', (_event, win) => hideOnClose(win))
+})
 
 require(path.join(process.resourcesPath, 'app.asar', 'dist/electron-main/main.cjs'))
-
-app.whenReady().then(() => {
-  const icon = [48, 64, 32]
-    .map((n) => `/usr/share/icons/hicolor/${n}x${n}/apps/grok-bot.png`)
-    .find((p) => fs.existsSync(p))
-  if (!icon) return
-  tray = new Tray(icon)
-  tray.setToolTip('Grok Bot')
-  tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Show Grok Bot', click: showWindow },
-    { type: 'separator' },
-    { label: 'Quit', click: () => { quitting = true; app.quit() } },
-  ]))
-  tray.on('click', showWindow)
-})
 EOF
 
     # electron-builder now ships an unconfined userns profile. Debian
