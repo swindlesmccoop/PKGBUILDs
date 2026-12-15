@@ -1,0 +1,19 @@
+pkgbase = mactahoe-gtk-theme
+	pkgdesc = macOS Tahoe-like theme for GTK, GNOME Shell, Cinnamon, Metacity, XFWM and Plank
+	pkgver = 2026.09.10
+	pkgrel = 1
+	url = https://github.com/vinceliuice/MacTahoe-gtk-theme
+	arch = any
+	license = MIT
+	makedepends = glib2-devel
+	makedepends = libxml2
+	makedepends = sassc
+	optdepends = gtk-engine-murrine: GTK 2 theme
+	optdepends = glib2: gnome-theme-switcher
+	optdepends = gtk4: gnome-theme-switcher
+	optdepends = python: gnome-theme-switcher
+	optdepends = python-gobject: gnome-theme-switcher
+	source = mactahoe-gtk-theme-2026.09.10.tar.gz::https://github.com/vinceliuice/MacTahoe-gtk-theme/archive/refs/tags/2026-09-10.tar.gz
+	sha256sums = ee7078b798212c2284092f86bc5085d681e846f5e2b9bc8324b948f60e48f3d3
+
+pkgname = mactahoe-gtk-theme

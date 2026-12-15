@@ -1,0 +1,47 @@
+# Maintainer: swindlesmccoop@waifu.club
+
+pkgname=mactahoe-gtk-theme
+pkgver=2026.09.10
+pkgrel=1
+pkgdesc='macOS Tahoe-like theme for GTK, GNOME Shell, Cinnamon, Metacity, XFWM and Plank'
+arch=('any')
+url='https://github.com/vinceliuice/MacTahoe-gtk-theme'
+license=('MIT')
+# install.sh checks for all three and runs `sudo pacman -Syyu` if one is missing
+makedepends=(
+    glib2-devel
+    libxml2
+    sassc
+)
+optdepends=(
+    'gtk-engine-murrine: GTK 2 theme'
+    'glib2: gnome-theme-switcher'
+    'gtk4: gnome-theme-switcher'
+    'python: gnome-theme-switcher'
+    'python-gobject: gnome-theme-switcher'
+)
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver//./-}.tar.gz")
+sha256sums=('ee7078b798212c2284092f86bc5085d681e846f5e2b9bc8324b948f60e48f3d3')
+
+package() {
+    cd "MacTahoe-gtk-theme-${pkgver//./-}"
+
+    # The installer writes into $HOME and may call sudo; allow neither.
+    mkdir -p "${srcdir}/home" "${srcdir}/nosudo"
+    printf '#!/bin/sh\necho "PKGBUILD: installer tried to run sudo $*" >&2\nexit 1\n' \
+        > "${srcdir}/nosudo/sudo"
+    chmod +x "${srcdir}/nosudo/sudo"
+
+    install -d "${pkgdir}/usr/share/themes"
+    # TERM: the installer runs setterm, which fails without one (CI, containers)
+    TERM=xterm HOME="${srcdir}/home" PATH="${srcdir}/nosudo:${PATH}" ./install.sh \
+        --dest "${pkgdir}/usr/share/themes" \
+        --color light --color dark \
+        --opacity normal --opacity solid \
+        --scheme standard --scheme nord
+
+    install -Dm755 -t "${pkgdir}/usr/bin" other/gnome-theme-switcher/gnome-theme-switcher
+    install -Dm644 -t "${pkgdir}/usr/share/applications" \
+        other/gnome-theme-switcher/org.gnome.GTK4ThemeSwitcher.desktop
+    install -Dm644 -t "${pkgdir}/usr/share/licenses/${pkgname}" COPYING
+}
