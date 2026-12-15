@@ -1,23 +1,20 @@
 # Maintainer: swindlesmccoop@waifu.club
 pkgname=recompia-beta-bin
-_pkgname=PokopiaRecomp
-pkgver=0.22.5
+_pkgname=Recompia
+pkgver=0.25.5
 _pkgver=${pkgver/.beta./-beta.}
 pkgrel=1
-pkgdesc="Launcher and PC port of Pokopia, built through Proton (prebuilt binary, testing builds)"
+pkgdesc="Launcher and native PC recompilation of Pokopia (prebuilt binary, testing builds)"
 arch=('x86_64')
 url="https://github.com/Dittobyte/Recompia"
 license=('GPL-3.0-only')
 options=(!strip)
-depends=('fuse2' 'hicolor-icon-theme')
-optdepends=('steam: provides Proton Experimental, needed to build and run the game'
-            'umu-launcher: alternative to Steam for running the game'
-            'wine: alternative to Steam for running the game')
+depends=('fuse3' 'hicolor-icon-theme' 'vulkan-icd-loader' 'vulkan-driver')
 conflicts=('recompia' 'recompia-bin')
 provides=('recompia')
-source=("${_pkgname}-${_pkgver}-linux-x64.tar.gz::${url}/releases/download/v${_pkgver}/${_pkgname}-${_pkgver}-linux-x64.tar.gz"
+source=("${_pkgname}-${_pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${_pkgver}/${_pkgname}-${_pkgver}-linux-x86_64.tar.gz"
         "recompia-${pkgver}.png::https://raw.githubusercontent.com/Dittobyte/Recompia/v${_pkgver}/launcher/src-tauri/icons-testing/icon.png")
-sha256sums=('a3d29674b5bc7deff78771487ebda5aed0751375640ba4826c38d9424f349050'
+sha256sums=('59eafebb1284d037c497b90f257e3dcff330df5b49398462a4c6bbe8230d9aa9'
             '08f75c76d4ce96acf0e3e0b6133d42f71131f0da90f3e043a66785e67fb4eb52')
 
 package() {
@@ -25,10 +22,10 @@ package() {
 
   install -d "$pkgdir/usr/share/recompia"
   cp -r --no-preserve=ownership . "$pkgdir/usr/share/recompia/"
-  chmod 0755 "$pkgdir/usr/share/recompia/PokopiaLauncher.AppImage"
+  chmod 0755 "$pkgdir/usr/share/recompia/Recompia.AppImage"
   echo "$pkgver" > "$pkgdir/usr/share/recompia/.pkgver"
 
-  # The launcher writes saves, settings and the built pkp.exe next to itself and
+  # The launcher writes saves, settings and the built game next to itself and
   # updates itself in place, so run it from a writable per-user copy.
   install -d "$pkgdir/usr/bin"
   cat > "$pkgdir/usr/bin/recompia" <<'EOF'
@@ -44,7 +41,7 @@ if [ ! -f "$dest/.pkgver" ] || [ "$(cat "$dest/.pkgver")" != "$stamp" ]; then
 fi
 
 cd "$dest" || exit 1
-exec ./PokopiaLauncher.AppImage "$@"
+exec ./Recompia.AppImage "$@"
 EOF
   chmod 0755 "$pkgdir/usr/bin/recompia"
 
@@ -52,7 +49,7 @@ EOF
   cat > "$pkgdir/usr/share/applications/recompia.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
-Name=Pokopia Recomp
+Name=Recompia
 Comment=Launcher for the Pokopia PC recompilation
 Exec=recompia
 Icon=recompia
