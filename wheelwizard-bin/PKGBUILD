@@ -2,7 +2,7 @@
 pkgname=wheelwizard-bin
 _name=WheelWizard
 _app_id=io.github.TeamWheelWizard.WheelWizard
-pkgver=2.6.12
+pkgver=2.6.13
 _pkgver="v$pkgver"
 pkgrel=1
 pkgdesc="Mario Kart Mod Manager & Retro Rewind Auto Updater (prebuilt binary)"
@@ -20,7 +20,7 @@ source=("${_name}-${pkgver}_Linux::https://github.com/Team${_name}/${_name}/rele
         "${_app_id}-url-handler-${pkgver}.desktop::https://raw.githubusercontent.com/Team${_name}/${_name}/${_pkgver}/Flatpak/${_app_id}-url-handler.desktop"
         "${_app_id}-${pkgver}.png::https://raw.githubusercontent.com/Team${_name}/${_name}/${_pkgver}/Flatpak/${_app_id}.png"
         "LICENSE-${pkgver}::https://raw.githubusercontent.com/Team${_name}/${_name}/${_pkgver}/LICENSE")
-sha256sums=('d91931fb150b0da89b38b4715d68a716ce37a162ae5a32e5394669e83195a343'
+sha256sums=('00927d6e4c8ee66a8b99dece7d6ecd219aaace19f7802fe7ca02744547639747'
             'ff89e34e08cd2255c7ea2d4efc0108dd22b7b259802c07f5b6845350bedf54ce'
             '3ad016cebc4e9544e0d4e41b4808b5d32dac25f1aef7de0429f06f2c2dd0e733'
             'd055ae9b991da94d016598d93e36f0177c609598001240cc6cae96f6e564a1ee'
