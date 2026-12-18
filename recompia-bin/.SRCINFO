@@ -1,6 +1,6 @@
 pkgbase = recompia-bin
 	pkgdesc = Launcher and native PC recompilation of Pokopia (prebuilt binary, stable releases)
-	pkgver = 0.25.6
+	pkgver = 0.25.7
 	pkgrel = 1
 	url = https://github.com/Dittobyte/Recompia
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = recompia-bin
 	conflicts = recompia
 	conflicts = recompia-beta-bin
 	options = !strip
-	source = Recompia-0.25.6-linux-x86_64.tar.gz::https://github.com/Dittobyte/Recompia/releases/download/v0.25.6/Recompia-0.25.6-linux-x86_64.tar.gz
-	source = recompia-0.25.6.png::https://raw.githubusercontent.com/Dittobyte/Recompia/v0.25.6/launcher/src-tauri/icons/icon.png
-	sha256sums = 1e91e41d04be7114dec10a5cddf9a49c1a6436cde593db059f277c38915488b9
-	sha256sums = 954ec3a080face65d3812ba3668a382851c8f39b6b47d18a1849435e0d9c937b
+	source = Recompia-0.25.7-linux-x86_64.tar.gz::https://github.com/Dittobyte/Recompia/releases/download/v0.25.7/Recompia-0.25.7-linux-x86_64.tar.gz
+	source = recompia-0.25.7.png::https://raw.githubusercontent.com/Dittobyte/Recompia/v0.25.7/launcher/src-tauri/icons/icon.png
+	sha256sums = 29541fa8e9fef5450e4c14affff415dac5c9fc16b976d681aea0b7da0a9d3330
+	sha256sums = a60beeab973efb3c7899011667921705e784f80f1b1653bc00bc3f5c3f031d9e
 
 pkgname = recompia-bin
