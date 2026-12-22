@@ -1,7 +1,7 @@
 # Maintainer: swindlesmccoop@waifu.club
 pkgname=recompia-bin
 _pkgname=Recompia
-pkgver=0.25.10
+pkgver=0.25.11
 pkgrel=1
 pkgdesc="Launcher and native PC recompilation of Pokopia (prebuilt binary, stable releases)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=('recompia' 'recompia-beta-bin')
 provides=('recompia')
 source=("${_pkgname}-${pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x86_64.tar.gz"
         "recompia-${pkgver}.png::https://raw.githubusercontent.com/Dittobyte/Recompia/v${pkgver}/launcher/src-tauri/icons/icon.png")
-sha256sums=('7d5504e0c5867491e918fb3aec63ff7e5c6481a2fa2c393a139cc767510107ba'
+sha256sums=('17cf767eee87369c068a1d799027f7b8429bc23b5578687efc71942532c617d3'
             'a60beeab973efb3c7899011667921705e784f80f1b1653bc00bc3f5c3f031d9e')
 
 package() {
