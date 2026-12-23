@@ -1,6 +1,6 @@
 pkgbase = millennium-beta-bin
 	pkgdesc = Open-source framework for Steam client themes and plugins (prebuilt binary, testing builds)
-	pkgver = 3.8.0.beta.1
+	pkgver = 3.9.0.beta.1
 	pkgrel = 1
 	url = https://github.com/SteamClientHomebrew/Millennium
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = millennium-beta-bin
 	provides = millennium
 	conflicts = millennium
 	conflicts = millennium-bin
-	noextract = millennium-v3.8.0-beta.1-linux-x86_64.tar.gz
+	noextract = millennium-v3.9.0-beta.1-linux-x86_64.tar.gz
 	options = !strip
-	source = millennium-v3.8.0-beta.1-linux-x86_64.tar.gz::https://github.com/SteamClientHomebrew/Millennium/releases/download/v3.8.0-beta.1/millennium-v3.8.0-beta.1-linux-x86_64.tar.gz
-	source = LICENSE-3.8.0-beta.1::https://raw.githubusercontent.com/SteamClientHomebrew/Millennium/v3.8.0-beta.1/LICENSE.md
-	sha256sums = 934e044acb1cdd651bd040f6becbf7ecde6dd8341593cb6f842ab40dbce5f8ac
+	source = millennium-v3.9.0-beta.1-linux-x86_64.tar.gz::https://github.com/SteamClientHomebrew/Millennium/releases/download/v3.9.0-beta.1/millennium-v3.9.0-beta.1-linux-x86_64.tar.gz
+	source = LICENSE-3.9.0-beta.1::https://raw.githubusercontent.com/SteamClientHomebrew/Millennium/v3.9.0-beta.1/LICENSE.md
+	sha256sums = 83640cbe60e31f8aca89d5193e47363e45eb8bf791e1593364faae8eaffc0626
 	sha256sums = f01d1b8bce439ee29491817247a38611c41f7d1de4360b5577d4498d103fbf8b
 
 pkgname = millennium-beta-bin
