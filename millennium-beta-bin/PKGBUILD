@@ -1,7 +1,7 @@
 # Maintainer: swindlesmccoop@waifu.club
 pkgname=millennium-beta-bin
 _pkgname=millennium
-pkgver=3.9.0.beta.1
+pkgver=3.10.0
 _pkgver=${pkgver/.beta./-beta.}
 pkgrel=1
 pkgdesc="Open-source framework for Steam client themes and plugins (prebuilt binary, testing builds)"
@@ -15,7 +15,7 @@ provides=('millennium')
 source=("${_pkgname}-v${_pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${_pkgver}/${_pkgname}-v${_pkgver}-linux-x86_64.tar.gz"
         "LICENSE-${_pkgver}::https://raw.githubusercontent.com/SteamClientHomebrew/Millennium/v${_pkgver}/LICENSE.md")
 noextract=("${_pkgname}-v${_pkgver}-linux-x86_64.tar.gz")
-sha256sums=('83640cbe60e31f8aca89d5193e47363e45eb8bf791e1593364faae8eaffc0626'
+sha256sums=('f35922000d7fc51274a2fbe592d65884b304afccd55819b3e3eb5c3c7b154b49'
             'f01d1b8bce439ee29491817247a38611c41f7d1de4360b5577d4498d103fbf8b')
 
 package() {
