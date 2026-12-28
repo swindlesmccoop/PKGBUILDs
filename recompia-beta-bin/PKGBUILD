@@ -1,7 +1,7 @@
 # Maintainer: swindlesmccoop@waifu.club
 pkgname=recompia-beta-bin
 _pkgname=Recompia
-pkgver=0.27.0
+pkgver=0.28.7
 _pkgver=${pkgver/.beta./-beta.}
 pkgrel=1
 pkgdesc="Launcher and native PC recompilation of Pokopia (prebuilt binary, testing builds)"
@@ -12,10 +12,8 @@ options=(!strip)
 depends=('fuse3' 'hicolor-icon-theme' 'vulkan-icd-loader' 'vulkan-driver')
 conflicts=('recompia' 'recompia-bin')
 provides=('recompia')
-source=("${_pkgname}-${_pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${_pkgver}/${_pkgname}-${_pkgver}-linux-x86_64.tar.gz"
-        "recompia-${pkgver}.png::https://raw.githubusercontent.com/Dittobyte/Recompia/v${_pkgver}/launcher/src-tauri/icons-testing/icon.png")
-sha256sums=('624e5b118ee3e19b3bc4c722b5f549e731336436f4c7b827cf67afc526cd929e'
-            'c63ac758cb4135ba9f02eedc924842890f7c42235d22bee5b520eae6b7ec1c44')
+source=("${_pkgname}-${_pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${_pkgver}/${_pkgname}-${_pkgver}-linux-x86_64.tar.gz")
+sha256sums=('bd92bb17a82eb9b906dc4a6b7d75e6b969932a8ffea8a7e72adb832c5fd8f2b9')
 
 package() {
   cd "$srcdir/${_pkgname}-${_pkgver}"
@@ -56,7 +54,12 @@ Icon=recompia
 Categories=Game;
 Terminal=false
 EOF
-  install -D -m0644 "$srcdir/recompia-${pkgver}.png" \
+  # Upstream no longer publishes the icon on its own; take it from the AppImage.
+  local _appimage="$PWD/Recompia.AppImage"
+  mkdir -p "$srcdir/icon"
+  (cd "$srcdir/icon" && "$_appimage" --appimage-extract \
+      'usr/share/icons/hicolor/256x256@2/apps/recompia.png' >/dev/null)
+  install -D -m0644 "$srcdir/icon/squashfs-root/usr/share/icons/hicolor/256x256@2/apps/recompia.png" \
       "$pkgdir/usr/share/icons/hicolor/256x256/apps/recompia.png"
   install -D -m0644 LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
