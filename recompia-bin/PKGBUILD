@@ -1,7 +1,7 @@
 # Maintainer: swindlesmccoop@waifu.club
 pkgname=recompia-bin
 _pkgname=Recompia
-pkgver=0.28.10
+pkgver=0.28.11
 pkgrel=1
 pkgdesc="Launcher and native PC recompilation of Pokopia (prebuilt binary, stable releases)"
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('fuse3' 'hicolor-icon-theme' 'vulkan-icd-loader' 'vulkan-driver')
 conflicts=('recompia' 'recompia-beta-bin')
 provides=('recompia')
 source=("${_pkgname}-${pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('5b017ff5d9032db1e3a0cc013170ff61d9be96f1bc2277d4a94ac560753c7129')
+sha256sums=('7f7d3deffbbc6a1e04943fa68ac62d1d215a13f9ca03a749f87632d00e5da1e0')
 
 package() {
   cd "$srcdir/${_pkgname}-${pkgver}"
