@@ -5,7 +5,7 @@
 # Co-Maintainer: Olaf Wriggers <olaf@olwig.xyz>
 
 pkgname=grok-bot-bin
-pkgver=1.17.1
+pkgver=1.18.0
 pkgrel=1
 pkgdesc='Grok Bot desktop agent (prebuilt binary)'
 arch=('x86_64')
@@ -33,11 +33,11 @@ provides=('sand' 'grok-bot')
 conflicts=('sand' 'grok-bot' 'grokbot-linux-port' 'grokbot-linux-port-bin')
 replaces=('grok-bot')
 options=('!strip' '!debug')
-_commit=65f5227dc107198b9b1e498aa6e3d16764d57ba7
+_commit=56d106419d9d302a8225cf92eea753cc0efa9696
 source=(
     "grok-bot_${pkgver}_amd64.deb::https://downloads.cursor.com/grokbot/stable/${_commit}/linux/x64/grok-bot_${pkgver}_amd64.deb"
 )
-sha256sums=('92d7883808f0ba2b1c3ba19dc6dad4134b605aff9813876de78c33e357a3510f')
+sha256sums=('6af173ac143b931898d150c7a4a7fc6d62e20ebad093ef3b41fa6be83fc31e5c')
 noextract=("grok-bot_${pkgver}_amd64.deb")
 
 package() {
